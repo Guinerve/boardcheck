@@ -1,0 +1,206 @@
+# Gold labels for the synthetic specification corpus.
+# Written by hand by the boardcheck author at the same time as the specs and
+# before the extractor was written. A field that is absent was judged "not
+# stated" or "ambiguous" (see corpus/README.md for the ambiguous cases).
+# split: dev specs were used while writing the extractor; held_out specs were
+# not looked at again until the first evaluation run.
+spec01:
+  split: dev
+  rated_current_a: 1600
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 50
+  icw_s: 1
+  ipk_ka: 105
+  form: 3b
+  ip_rating: IP42
+  busbar_material: copper
+  spare_capacity_pct: 20
+  installation: indoor
+  ambient_max_c: 40
+  preferred_brands: [NHP, Schneider Electric, Terasaki]
+  metering_required: true
+  cable_entry: bottom
+spec02:
+  split: dev
+  rated_current_a: 250
+  voltage_v: 415
+  frequency_hz: 50
+  icw_ka: 10
+  icw_s: 1
+  form: "1"
+  ip_rating: IP54
+  busbar_material: copper
+  zd_required: false
+  preferred_brands: [ABB]
+  installation: outdoor
+  ambient_max_c: 45
+  metering_required: false
+  cable_entry: top
+spec03:
+  split: dev
+  rated_current_a: 3200
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 65
+  icw_s: 1
+  ipk_ka: 143
+  form: 4bih
+  zd_required: true
+  zd_current_ka: 65
+  zd_duration_s: 0.5
+  ip_rating: IP41
+  busbar_material: copper
+  metering_required: true
+  installation: indoor
+  ambient_max_c: 35
+  rdf: 0.8
+  cable_entry: top and bottom
+  preferred_brands: [Schneider Electric, Siemens]
+spec04:
+  split: dev
+  rated_current_a: 630
+  voltage_v: 400
+  icw_ka: 25
+  icw_s: 1
+  form: 2b
+  ip_rating: IP56
+  installation: outdoor
+  ambient_max_c: 50
+  spare_capacity_pct: 25
+  preferred_brands: [Schneider Electric]
+  metering_required: true
+spec05:
+  split: dev
+  rated_current_a: 2500
+  voltage_v: 415
+  frequency_hz: 50
+  icw_ka: 50
+  icw_s: 1
+  ipk_ka: 110
+  form: 3b
+  ip_rating: IP31
+  busbar_material: copper
+  zd_required: false
+  installation: indoor
+  ambient_max_c: 40
+  preferred_brands: [Terasaki, NHP]
+  metering_required: true
+  cable_entry: bottom
+spec06:
+  split: dev
+  rated_current_a: 800
+  voltage_v: 400
+  frequency_hz: 50
+  form: 4a
+  icw_ka: 36
+  icw_s: 1
+  ip_rating: IP66
+  busbar_material: copper
+  installation: outdoor
+  ambient_max_c: 45
+  zd_required: true
+  zd_current_ka: 36
+  zd_duration_s: 0.3
+  spare_capacity_pct: 15
+  preferred_brands: [Schneider Electric, ABB]
+  metering_required: true
+  cable_entry: bottom
+spec07:
+  split: dev
+  rated_current_a: 1250
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 35
+  icw_s: 1
+  ipk_ka: 74
+  form: 3bih
+  ip_rating: IP43
+  busbar_material: copper
+  installation: indoor
+  ambient_max_c: 40
+  metering_required: true
+  cable_entry: top
+  spare_capacity_pct: 20
+  preferred_brands: [NHP, Terasaki, ABB]
+spec08:
+  split: dev
+  rated_current_a: 400
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 15
+  icw_s: 0.2
+  form: 2a
+  ip_rating: IP42
+  installation: indoor
+  busbar_material: copper
+  zd_required: false
+  metering_required: true
+  preferred_brands: [Clipsal]
+spec09:
+  split: held_out
+  rated_current_a: 2000
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 50
+  icw_s: 1
+  ipk_ka: 105
+  form: 4a
+  ip_rating: IP52
+  zd_required: true
+  zd_current_ka: 50
+  zd_duration_s: 0.3
+  busbar_material: copper
+  installation: indoor
+  ambient_max_c: 35
+  preferred_brands: [Siemens, Schneider Electric]
+  metering_required: true
+spec10:
+  split: held_out
+  rated_current_a: 160
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 10
+  icw_s: 1
+  form: "1"
+  ip_rating: IP43
+  installation: indoor
+  busbar_material: copper
+  ambient_max_c: 40
+  zd_required: false
+  preferred_brands: [Hager]
+  spare_capacity_pct: 30
+spec11:
+  split: held_out
+  rated_current_a: 4000
+  voltage_v: 415
+  icw_ka: 80
+  icw_s: 1
+  ipk_ka: 176
+  form: 4b
+  ip_rating: IP42
+  zd_required: true
+  zd_current_ka: 80
+  zd_duration_s: 0.5
+  rdf: 0.9
+  ambient_max_c: 45
+  installation: indoor
+  cable_entry: top and bottom
+  metering_required: true
+  preferred_brands: [Eaton, ABB, Schneider Electric]
+spec12:
+  split: held_out
+  rated_current_a: 1000
+  voltage_v: 400
+  frequency_hz: 50
+  icw_ka: 36
+  icw_s: 1
+  form: 3b
+  ip_rating: IP54
+  installation: outdoor
+  busbar_material: copper
+  zd_required: false
+  ambient_max_c: 40
+  preferred_brands: [NHP, Terasaki]
+  cable_entry: bottom
+  spare_capacity_pct: 20
