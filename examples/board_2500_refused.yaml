@@ -1,0 +1,31 @@
+# Synthetic example that the applicability gate must refuse: 2500 A is above
+# the 1600 A calculation limit. Every number is illustrative.
+id: example-msb-2500
+description: Synthetic 2500 A main switchboard. boardcheck must refuse a calculated result.
+rated_current_a: 2500
+ambient_c: 35
+rdf: 0.8
+compartments:
+  - id: S1
+    height_m: 2.2
+    width_m: 1.0
+    depth_m: 1.0
+    installation_type: 1
+circuits:
+  - {id: Q1, role: incoming, compartment: S1, inc_a: 2500,
+     device: {free_air_rating_a: 3200, pn_w: 500, pn_at_a: 3200}, max_air_temp_c: 60}
+  - {id: F1, compartment: S1, inc_a: 1000,
+     device: {free_air_rating_a: 1250, pn_w: 150, pn_at_a: 1250}, max_air_temp_c: 55}
+confirmations:
+  eddy_losses_negligible: true
+  even_loss_distribution: true
+  air_circulation_unimpeded: true
+design:
+  form: 2b
+  arc: {approach: separation}
+  short_circuit: {basis: device_icu, icw_ka: 50, icw_s: 1}
+requirements:
+  form: 3b
+  icw_ka: 50
+  icw_s: 1
+  zd_required: true

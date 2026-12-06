@@ -1,0 +1,42 @@
+# Synthetic example: single-compartment 400 A distribution board, verified by
+# the cl. 10.10.4.2 power balance. Every number is illustrative, not maker data.
+id: example-db-400
+description: >
+  Synthetic 400 A wall-mounted distribution board in one compartment without
+  horizontal partitions. The installed power loss is compared with the
+  enclosure's declared dissipation.
+rated_current_a: 400
+ambient_c: 35
+rdf: 0.7
+enclosure_dissipation_w: 260
+enclosure_dissipation_evidence: "synthetic value standing in for the enclosure maker's declared dissipation at the stated internal temperature rise"
+compartments:
+  - id: DB
+    height_m: 1.2
+    width_m: 0.8
+    depth_m: 0.3
+    installation_type: 3
+    surfaces: {top: exposed, front: exposed, rear: covered, left: exposed, right: exposed}
+circuits:
+  - {id: MS, role: incoming, compartment: DB, inc_a: 320,
+     device: {description: "main switch, 400 A frame (synthetic data)", free_air_rating_a: 400,
+              pn_w: 40, pn_at_a: 400}, evidence: "synthetic"}
+  - {id: F1, compartment: DB, inc_a: 100, device: {free_air_rating_a: 160, pn_w: 18, pn_at_a: 160},
+     evidence: "synthetic"}
+  - {id: F2, compartment: DB, inc_a: 100, device: {free_air_rating_a: 160, pn_w: 18, pn_at_a: 160},
+     evidence: "synthetic"}
+  - {id: F3, compartment: DB, inc_a: 63, device: {free_air_rating_a: 100, pn_w: 10, pn_at_a: 100},
+     evidence: "synthetic"}
+  - {id: F4, compartment: DB, inc_a: 63, device: {free_air_rating_a: 100, pn_w: 10, pn_at_a: 100},
+     evidence: "synthetic"}
+conductors:
+  - {id: chassis-bus, compartment: DB, material: copper, width_mm: 30, thickness_mm: 5,
+     length_m: 0.8, current_a: 228, evidence: "synthetic geometry"}
+  - {id: wiring, compartment: DB, loss_w: 30, evidence: "synthetic allowance"}
+design:
+  form: "1"
+  ip: IP42
+requirements:
+  ip: IP42
+assumptions:
+  - All values are synthetic and illustrative.

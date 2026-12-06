@@ -1,0 +1,112 @@
+# Synthetic example board. Every number is an illustrative value chosen for
+# this example. None is maker data, a tested design or a real project.
+# Replace each value and evidence reference with your own sources.
+id: example-msb-1250
+description: >
+  Synthetic 1250 A main switchboard: three free-standing sections (incomer,
+  feeders, cable zone), rated diversity factor 0.8, natural ventilation in the
+  incomer section and two partly open horizontal partitions in the feeder
+  section.
+rated_current_a: 1250
+ambient_c: 35
+forced_ventilation: false
+rdf: 0.8
+verification_route: auto
+compartments:
+  - id: S1-incomer
+    height_m: 2.0
+    width_m: 0.8
+    depth_m: 0.8
+    installation_type: 2
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: exposed, right: central}
+    inlet_area_cm2: 200
+    outlet_area_cm2: 250
+  - id: S2-feeders
+    height_m: 2.0
+    width_m: 1.0
+    depth_m: 0.8
+    installation_type: 3
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: central, right: central}
+    horizontal_partitions: 2
+    partition_open_area_pct: 60
+  - id: S3-cables
+    height_m: 2.0
+    width_m: 0.6
+    depth_m: 0.8
+    installation_type: 2
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: central, right: exposed}
+circuits:
+  - id: Q1
+    role: incoming
+    compartment: S1-incomer
+    inc_a: 1250
+    device: {description: "ACB, 1600 A frame (synthetic data)", free_air_rating_a: 1600,
+             pn_w: 300, pn_at_a: 1600}
+    height_fraction: 0.4
+    max_air_temp_c: 60
+    evidence: "synthetic illustrative value; use the maker's loss and derating tables"
+  - {id: F1, compartment: S2-feeders, inc_a: 250, height_fraction: 0.85, max_air_temp_c: 55,
+     device: {description: "MCCB, 400 A frame (synthetic data)", free_air_rating_a: 400,
+              pn_w: 60, pn_at_a: 400}, evidence: "synthetic illustrative value"}
+  - {id: F2, compartment: S2-feeders, inc_a: 250, height_fraction: 0.6, max_air_temp_c: 55,
+     device: {description: "MCCB, 400 A frame (synthetic data)", free_air_rating_a: 400,
+              pn_w: 60, pn_at_a: 400}, evidence: "synthetic illustrative value"}
+  - {id: F3, compartment: S2-feeders, inc_a: 250, height_fraction: 0.35, max_air_temp_c: 55,
+     device: {description: "MCCB, 400 A frame (synthetic data)", free_air_rating_a: 400,
+              pn_w: 60, pn_at_a: 400}, evidence: "synthetic illustrative value"}
+  - {id: F4, compartment: S2-feeders, inc_a: 400, height_fraction: 0.15, max_air_temp_c: 55,
+     device: {description: "MCCB, 630 A frame (synthetic data)", free_air_rating_a: 630,
+              pn_w: 90, pn_at_a: 630}, evidence: "synthetic illustrative value"}
+  - {id: F5, compartment: S3-cables, inc_a: 400, height_fraction: 0.5, max_air_temp_c: 55,
+     device: {description: "MCCB, 630 A frame (synthetic data)", free_air_rating_a: 630,
+              pn_w: 90, pn_at_a: 630}, evidence: "synthetic illustrative value"}
+conductors:
+  - {id: main-bus-S1, compartment: S1-incomer, material: copper, width_mm: 80, thickness_mm: 10,
+     bars_per_phase: 2, length_m: 0.8, current_a: 1240, ac_factor: 1.1,
+     evidence: "geometry of the synthetic design; ac_factor 1.1 is an assumption"}
+  - {id: main-bus-S2, compartment: S2-feeders, material: copper, width_mm: 80, thickness_mm: 10,
+     bars_per_phase: 2, length_m: 1.0, current_a: 920, ac_factor: 1.1,
+     evidence: "geometry of the synthetic design"}
+  - {id: dropper-S2, compartment: S2-feeders, material: copper, width_mm: 50, thickness_mm: 10,
+     length_m: 1.8, current_a: 920, ac_factor: 1.05, evidence: "geometry of the synthetic design"}
+  - {id: main-bus-S3, compartment: S3-cables, material: copper, width_mm: 80, thickness_mm: 10,
+     bars_per_phase: 2, length_m: 0.6, current_a: 320, ac_factor: 1.1,
+     evidence: "geometry of the synthetic design"}
+  - {id: incomer-links, compartment: S1-incomer, loss_w: 35,
+     evidence: "synthetic allowance for connections and terminals"}
+other_losses:
+  - {id: meter-and-control, compartment: S1-incomer, loss_w: 25,
+     evidence: "synthetic allowance for a power meter, CTs and control wiring"}
+confirmations:
+  eddy_losses_negligible: true
+  even_loss_distribution: true
+  air_circulation_unimpeded: true
+design:
+  form: 3b
+  ip: IP42
+  ip_evidence: "synthetic: assembly IP assessment reference to be added"
+  short_circuit:
+    icw_ka: 50
+    icw_s: 1
+    ipk_ka: 105
+    basis: reference_design
+    reference_design: {id: "REF-A (synthetic)", icw_ka: 50, icw_s: 1, ipk_ka: 105,
+                       report: "synthetic placeholder: tested reference design report"}
+    checklist: {"1": true, "2": true, "3": true, "4": true, "5": true, "6": true, "7": true,
+                "8": true, "9": true, "10": true}
+  arc:
+    approach: separation
+    separation_confirmed: null
+  busbar_material: copper
+requirements:
+  rated_current_a: 1250
+  icw_ka: 35
+  icw_s: 1
+  ipk_ka: 74
+  form: 3b
+  ip: IP42
+  zd_required: false
+  ambient_max_c: 35
+  busbar_material: copper
+assumptions:
+  - All values are synthetic and illustrative.
