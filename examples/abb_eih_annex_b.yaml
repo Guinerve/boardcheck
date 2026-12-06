@@ -1,0 +1,55 @@
+# Public worked example reproduced for validation.
+# Source: ABB SACE, Electrical installation handbook, 6th ed. (2010),
+# 1SDC010002D0206, Annex B, printed pages 252 to 256 (example switchboard).
+# ABB gives the losses at the operating currents Ib; they are entered here as
+# loss_w with I_nc = Ib and RDF 1.0. ABB's own results: Ae = 8.75 m2,
+# k = 0.112, dt_0.5 = 23.8 K, c = 1.255, dt_1 = 29.8 K, t_0.5 = 59 degC,
+# t_1 = 65 degC (ambient 35 degC). Device names are replaced by generic
+# descriptions. The permissible air temperatures are the temperatures at which
+# ABB checked each breaker's derated current (65 degC and 60 degC), so they are
+# the published check points, not the devices' true limits.
+id: abb-eih-annex-b
+description: >
+  ABB handbook Annex B example: one wall-mounted enclosure 2.0 m high, 1.44 m
+  wide and 0.84 m deep, no ventilation openings, no horizontal partitions,
+  incoming circuit at 1340 A and five outgoing circuits. Public data only.
+rated_current_a: 1340
+ambient_c: 35
+forced_ventilation: false
+verification_route: "10.10.4.3"
+compartments:
+  - id: S1
+    height_m: 2.0
+    width_m: 1.44
+    depth_m: 0.84
+    installation_type: 3
+    surfaces: {top: exposed, front: exposed, rear: covered, left: exposed, right: exposed}
+circuits:
+  - {id: IG, role: incoming, compartment: S1, inc_a: 1340, ing_a: 1340, loss_w: 80.7,
+     device: {description: "ACB, 2000 A frame", free_air_rating_a: 2000},
+     height_fraction: 1.0, max_air_temp_c: 65, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: I1, compartment: S1, inc_a: 330, rdf: 1.0, loss_w: 33.7,
+     device: {description: "MCCB, 630 A frame", free_air_rating_a: 630},
+     height_fraction: 1.0, max_air_temp_c: 65, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: I2, compartment: S1, inc_a: 330, rdf: 1.0, loss_w: 33.7,
+     device: {description: "MCCB, 630 A frame", free_air_rating_a: 630},
+     height_fraction: 1.0, max_air_temp_c: 65, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: I3, compartment: S1, inc_a: 330, rdf: 1.0, loss_w: 33.7,
+     device: {description: "MCCB, 630 A frame", free_air_rating_a: 630},
+     height_fraction: 1.0, max_air_temp_c: 65, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: I4, compartment: S1, inc_a: 175, rdf: 1.0, loss_w: 26.2,
+     device: {description: "MCCB, 250 A frame", free_air_rating_a: 250},
+     height_fraction: 0.5, max_air_temp_c: 60, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: I5, compartment: S1, inc_a: 175, rdf: 1.0, loss_w: 26.2,
+     device: {description: "MCCB, 250 A frame", free_air_rating_a: 250},
+     height_fraction: 0.5, max_air_temp_c: 60, evidence: "ABB EIH Annex B, p. 254"}
+conductors:
+  - {id: busbars, compartment: S1, loss_w: 149, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: bare-connections, compartment: S1, loss_w: 68, evidence: "ABB EIH Annex B, p. 254"}
+  - {id: cables, compartment: S1, loss_w: 332, evidence: "ABB EIH Annex B, p. 255"}
+confirmations:
+  eddy_losses_negligible: true
+  even_loss_distribution: true
+  air_circulation_unimpeded: true
+assumptions:
+  - Confirmations are set to true to reproduce the published example; ABB does not discuss them.

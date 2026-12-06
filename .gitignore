@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.env
+.DS_Store
+graphify-out/
+boardcheck-out/
+faultline-report/
+*.dv.json
+*.dv.md
