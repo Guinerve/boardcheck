@@ -15,9 +15,10 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import re
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from .board import Requirements
 
@@ -607,10 +608,10 @@ class EvalReport:
 
     def to_markdown(self) -> str:
         t = self.total
-        L = [f"Split: {self.split}; documents: {len(self.documents)}; confidence threshold "
-             f"{self.threshold:g}", "",
-             f"Micro precision {t.precision:.3f} ({t.tp}/{t.tp + t.fp}), recall {t.recall:.3f} "
-             f"({t.tp}/{t.tp + t.fn})", "", "| Field | TP | FP | FN | Precision | Recall |",
+        L = [(f"Split: {self.split}; documents: {len(self.documents)}; confidence threshold "
+             f"{self.threshold:g}"), "",
+             (f"Micro precision {t.precision:.3f} ({t.tp}/{t.tp + t.fp}), recall {t.recall:.3f} "
+             f"({t.tp}/{t.tp + t.fn})"), "", "| Field | TP | FP | FN | Precision | Recall |",
              "|---|---|---|---|---|---|"]
         for k, s in self.per_field.items():
             L.append(f"| {k} | {s.tp} | {s.fp} | {s.fn} | {s.precision:.2f} | {s.recall:.2f} |")

@@ -230,12 +230,12 @@ def _derating_checks(board: Board, loads: dict[str, LoadLine], cite: str) -> lis
 
 def _confirmation_checks(board: Board) -> list[GateCheck]:
     items = [
-        ("eddy_losses_negligible", "Conductors above 200 A and structural parts are arranged so "
-         "that eddy-current losses are negligible."),
-        ("even_loss_distribution", "Power loss is spread roughly evenly in each section and "
-         "nothing blocks its escape from the assembly."),
-        ("air_circulation_unimpeded", "The installed assembly is arranged so that air circulation "
-         "is little impeded."),
+        ("eddy_losses_negligible", ("Conductors above 200 A and structural parts are arranged so "
+         "that eddy-current losses are negligible.")),
+        ("even_loss_distribution", ("Power loss is spread roughly evenly in each section and "
+         "nothing blocks its escape from the assembly.")),
+        ("air_circulation_unimpeded", ("The installed assembly is arranged so that air circulation "
+         "is little impeded.")),
     ]
     out = []
     for key, text in items:
@@ -309,8 +309,8 @@ def build_record(board: Board, generated: str | None = None) -> DVRecord:
     notes.extend(board.assumptions)
     unverified = [f"{t.name}: {t.source} ({t.note})" for t in tr60890.ALL_TABLES]
     unverified += [
-        "Air temperature profile between mid-height and top, and the use of the mid-height "
-        "value below mid-height (boardcheck interpretation)",
+        ("Air temperature profile between mid-height and top, and the use of the mid-height "
+        "value below mid-height (boardcheck interpretation)"),
         "All gate conditions: paraphrased from public guides, not from the standard text",
         "Clause numbers 10.10.2, 10.10.3, 10.10.4.2, 10.10.4.3: from ABB and Siemens guides",
     ]
@@ -520,8 +520,7 @@ def route_label(route: str) -> str:
 
 
 STATUS_TEXT = {
-    "pass": "PASS: the calculation indicates that the air temperature at every device is within "
-            "its stated limit (draft, unsigned)",
+    "pass": "PASS: the calculation indicates that every stated limit is met (draft, unsigned)",
     "fail": "FAIL: the calculation indicates that at least one limit is exceeded",
     "refused": "REFUSED: the design is outside the permitted calculation route; boardcheck gives "
                "no calculated result. Use test (10.10.2) or derivation (10.10.3).",

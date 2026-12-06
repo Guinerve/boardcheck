@@ -6,15 +6,15 @@ must be checked against the purchased standards.
 
 __version__ = "0.1.0"
 
-from .board import Board, BoardError, board_from_dict, load_board  # noqa: E402
-from .dv import DVRecord, build_record  # noqa: E402
+from .board import Board, BoardError, board_from_dict, load_board
+from .dv import DVRecord, build_record
 
 __all__ = [
-    "__version__",
     "Board",
     "BoardError",
-    "board_from_dict",
-    "load_board",
     "DVRecord",
+    "__version__",
+    "board_from_dict",
     "build_record",
+    "load_board",
 ]

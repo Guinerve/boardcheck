@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
-from typing import Callable, Literal
+from typing import Literal
 
 from .board import Board
 
@@ -70,8 +71,8 @@ class RulesReport:
 
     def to_markdown(self) -> str:
         L = [f"# Rule check: {self.board_id}", "", f"> {DISCLAIMER}", "",
-             f"Configuration: arc rule threshold {self.config.arc_threshold_a:g} A, "
-             f"{'inclusive (>=)' if self.config.arc_threshold_inclusive else 'exclusive (>)'}.",
+             (f"Configuration: arc rule threshold {self.config.arc_threshold_a:g} A, "
+             f"{'inclusive (>=)' if self.config.arc_threshold_inclusive else 'exclusive (>)'}."),
              "", "| Rule | Outcome | Citation | Reason |", "|---|---|---|---|"]
         for r in self.results:
             L.append(f"| {r.id} | {r.outcome} | {r.citation} | {r.reason} |")
@@ -210,8 +211,8 @@ def rule_arc_255(board: Board, cfg: RuleConfig) -> RuleResult:
     title = "Extra protection against internal arcing faults"
     cite = "AS/NZS 3000:2018 cl. 2.5.5 (2.5.5.3 for automatic disconnection)"
     unv = [
-        "Threshold boundary: sources disagree on '800 A or more' (Risentric) versus 'more than "
-        "800 A' (SparkyCalc); set by RuleConfig.arc_threshold_inclusive",
+        ("Threshold boundary: sources disagree on '800 A or more' (Risentric) versus 'more than "
+        "800 A' (SparkyCalc); set by RuleConfig.arc_threshold_inclusive"),
         "Which forms satisfy the separation approach: secondary sources name Form 3b and Form 4",
         "AS/NZS 3000:2018 is the edition named in the notes; check for a later edition",
     ]
@@ -361,8 +362,8 @@ def rule_zd(board: Board, cfg: RuleConfig) -> RuleResult:
     rid = "ZD"
     title = "Internal arc-fault test (Appendix ZD) when specified"
     cite = "AS/NZS 61439.1:2026 Appendix ZD (normative when specified)"
-    unv = ["Appendix ZD content is known only from secondary sources; boardcheck does not "
-           "assess arc-fault performance"]
+    unv = [("Appendix ZD content is known only from secondary sources; boardcheck does not "
+           "assess arc-fault performance")]
     srcs = [SRC_RISENTRIC, SRC_CTC]
     req = board.requirements
     answers = [Answer("Does the specification call for an Appendix ZD arc-fault test?",
@@ -414,24 +415,24 @@ def rule_zd(board: Board, cfg: RuleConfig) -> RuleResult:
 # in public guides (nVent, ABB). Item numbering follows those guides and may
 # differ from the 2020/2026 table.
 CHECKLIST: list[tuple[str, str]] = [
-    ("1", "Is the short-circuit withstand rating asked of each circuit no higher than the rating "
-          "of the matching circuit in the reference design?"),
+    ("1", ("Is the short-circuit withstand rating asked of each circuit no higher than the rating "
+          "of the matching circuit in the reference design?")),
     ("2", "Are the busbar and connection cross-sections at least those of the reference design?"),
-    ("3", "Is the spacing between busbars and between connections at least that of the reference "
-          "design?"),
-    ("4", "Are the busbar supports of the same type, shape and material, and no further apart, "
-          "than in the reference design?"),
+    ("3", ("Is the spacing between busbars and between connections at least that of the reference "
+          "design?")),
+    ("4", ("Are the busbar supports of the same type, shape and material, and no further apart, "
+          "than in the reference design?")),
     ("5", "Are the conductor material and its properties the same as in the reference design?"),
-    ("6", "Are the short-circuit protective devices equivalent (same maker and series, or a "
+    ("6", ("Are the short-circuit protective devices equivalent (same maker and series, or a "
           "series the maker declares equal or better in breaking capacity and let-through) and "
-          "arranged the same way?"),
-    ("7", "Is the length of live conductors not protected by a device no longer than in the "
-          "reference design?"),
+          "arranged the same way?")),
+    ("7", ("Is the length of live conductors not protected by a device no longer than in the "
+          "reference design?")),
     ("8", "If the assembly has an enclosure, was the reference design tested in an enclosure?"),
-    ("9", "Is the enclosure of the same design and type, and at least as large, as in the "
-          "reference design?"),
-    ("10", "Are the compartments of the same mechanical design and at least as large as in the "
-           "reference design?"),
+    ("9", ("Is the enclosure of the same design and type, and at least as large, as in the "
+          "reference design?")),
+    ("10", ("Are the compartments of the same mechanical design and at least as large as in the "
+           "reference design?")),
 ]
 
 
@@ -537,9 +538,9 @@ def rule_sc_exemption(board: Board, cfg: RuleConfig) -> RuleResult:
     rid = "SC-EXEMPT"
     title = "Possible exemption from short-circuit verification"
     cite = "AS/NZS 61439.1:2026 / IEC 61439-1:2020 cl. 10.11.2"
-    unv = [f"Exemption limits {EXEMPTION_LIMITS['icw_or_icc_ka']:g} kA and "
+    unv = [(f"Exemption limits {EXEMPTION_LIMITS['icw_or_icc_ka']:g} kA and "
            f"{EXEMPTION_LIMITS['cutoff_ka']:g} kA come from {SRC_ABB_WB}; unverified against the "
-           "2020/2026 text. The auxiliary-transformer exemption is not encoded."]
+           "2020/2026 text. The auxiliary-transformer exemption is not encoded.")]
     srcs = [SRC_ABB_WB]
     sc = board.design.short_circuit
     answers = [Answer("Prospective short-circuit current at the incoming terminals (kA)",
