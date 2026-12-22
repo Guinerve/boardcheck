@@ -277,7 +277,7 @@ uv run boardcheck eval-corpus corpus --split held_out            # extractor sco
 uv run --group figures python scripts/make_figures.py            # redraw every figure in assets/
 ```
 
-The Faultline round-trip tests and the right-hand panel of the DXF figure need a Faultline checkout at `../faultline` (or set `FAULTLINE_SRC`). Without it, the tests are skipped and the figure has no fault currents. The figure script prints every number it draws, and two runs give identical SVGs.
+The Faultline round-trip tests, the DXF figure and the last box of the pipeline figure need a Faultline checkout at `../faultline` (or set `FAULTLINE_SRC`). Without it, the tests are skipped and those two figures lose their Faultline results, so do not commit them. The figure script prints every number it draws, and two runs give identical SVGs.
 
 Documentation: [board file format](docs/board-format.md), [SLD drawing conventions](docs/sld-dxf.md), [validation](docs/validation.md), [sources and unverified values](docs/sources.md).
 
