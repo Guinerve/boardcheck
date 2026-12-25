@@ -261,7 +261,7 @@ The calculation is not new. The narrower claim is the combination in open code: 
 
 ## Project family
 
-boardcheck is the third of four related tools. They are private for now.
+boardcheck is the third of four related tools.
 
 * [faultline](https://github.com/Guinerve/faultline): checks low-voltage protection coordination in every operating mode of an inverter-dominated microgrid. It reads the network file that boardcheck exports.
 * [hushgrid](https://github.com/Guinerve/hushgrid): dispatches a PV, battery and diesel microgrid, and names the operating mode of each interval.

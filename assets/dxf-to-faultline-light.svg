@@ -3600,28 +3600,14 @@ z
    </g>
   </g>
   <g id="text_49">
-   <!-- to_faultline -->
-   <g style="fill: #7b4fbf" transform="translate(422.606133 157.645459) scale(0.075 -0.075)">
-    <use xlink:href="#DejaVuSans-57"/>
-    <use xlink:href="#DejaVuSans-52" transform="translate(39.203125 0)"/>
-    <use xlink:href="#DejaVuSans-42" transform="translate(100.390625 0)"/>
-    <use xlink:href="#DejaVuSans-49" transform="translate(150.390625 0)"/>
-    <use xlink:href="#DejaVuSans-44" transform="translate(185.59375 0)"/>
-    <use xlink:href="#DejaVuSans-58" transform="translate(246.875 0)"/>
-    <use xlink:href="#DejaVuSans-4f" transform="translate(310.25 0)"/>
-    <use xlink:href="#DejaVuSans-57" transform="translate(338.03125 0)"/>
-    <use xlink:href="#DejaVuSans-4f" transform="translate(377.234375 0)"/>
-    <use xlink:href="#DejaVuSans-4c" transform="translate(405.015625 0)"/>
-    <use xlink:href="#DejaVuSans-51" transform="translate(432.796875 0)"/>
-    <use xlink:href="#DejaVuSans-48" transform="translate(496.171875 0)"/>
-   </g>
-   <!-- _yaml -->
-   <g style="fill: #7b4fbf" transform="translate(432.432891 166.64751) scale(0.075 -0.075)">
-    <use xlink:href="#DejaVuSans-42"/>
-    <use xlink:href="#DejaVuSans-5c" transform="translate(50 0)"/>
-    <use xlink:href="#DejaVuSans-44" transform="translate(109.1875 0)"/>
-    <use xlink:href="#DejaVuSans-50" transform="translate(170.46875 0)"/>
-    <use xlink:href="#DejaVuSans-4f" transform="translate(267.875 0)"/>
+   <!-- export -->
+   <g style="fill: #7b4fbf" transform="translate(431.371758 167.398242) scale(0.075 -0.075)">
+    <use xlink:href="#DejaVuSans-48"/>
+    <use xlink:href="#DejaVuSans-5b" transform="translate(59.78125 0)"/>
+    <use xlink:href="#DejaVuSans-53" transform="translate(118.96875 0)"/>
+    <use xlink:href="#DejaVuSans-52" transform="translate(182.453125 0)"/>
+    <use xlink:href="#DejaVuSans-55" transform="translate(243.640625 0)"/>
+    <use xlink:href="#DejaVuSans-57" transform="translate(284.75 0)"/>
    </g>
   </g>
   <g id="text_50">

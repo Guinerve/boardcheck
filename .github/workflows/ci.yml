@@ -7,7 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The round-trip tests need Faultline's source. They skip without it.
+      - uses: actions/checkout@v4
+        with:
+          repository: Guinerve/faultline
+          ref: v0.2.0
+          path: .faultline
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
-      - run: uv run ruff check .
-      - run: uv run pytest -q
+      - run: uv run ruff check src tests scripts
+      - run: uv run pytest -q -rs
+        env:
+          FAULTLINE_SRC: ${{ github.workspace }}/.faultline/src

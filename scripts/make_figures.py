@@ -324,7 +324,7 @@ def fig_hero(d: Boards, t: Theme):
                         xy=(r.t_half_c, comp.height_m / 2), xytext=(43.2, 0.45),
                         color=colour, fontsize=BASE_PT - 2, va="center", fontweight="bold",
                         arrowprops={"arrowstyle": "-", "color": colour, "lw": 0.7})
-            a2.text(r.t_top_c + 1.0, comp.height_m + 0.02,
+            a2.text(r.t_top_c + 0.8, comp.height_m - 0.1,
                     f"{r.t_top_c:.1f} °C, top (+{r.dt_top_k:.1f} K)",
                     color=colour, fontsize=BASE_PT - 2, va="center", fontweight="bold")
         for cc in r.components:
@@ -345,6 +345,7 @@ def fig_hero(d: Boards, t: Theme):
     a2.text(56.6, 0.06, "green bar: margin from the\nair around the device to its\n"
             "permissible air limit (tick)", color=t.muted, fontsize=BASE_PT - 2.5,
             va="center", linespacing=1.25)
+    a2.grid(axis="y", visible=False)  # the lines would strike through the device labels
     a2.set_xlim(33, 70)
     a2.set_xlabel("Air temperature around the device (°C)")
     a2.tick_params(axis="y", labelleft=False)
@@ -1015,7 +1016,7 @@ def fig_sld(sd: SLDData, t: Theme):
     a2.axis("off")
 
     # arrows between the panels
-    for xa, xb, label in ((0.36, 0.415, "read_dxf"), (0.665, 0.735, "to_faultline\n_yaml")):
+    for xa, xb, label in ((0.36, 0.415, "read_dxf"), (0.665, 0.735, "export")):
         fig.patches.append(FancyArrowPatch((xa, 0.5), (xb, 0.5), transform=fig.transFigure,
                                            arrowstyle="-|>", mutation_scale=14,
                                            color=t.accent, lw=1.6))
