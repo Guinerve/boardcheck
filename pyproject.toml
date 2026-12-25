@@ -1,6 +1,6 @@
 [project]
 name = "boardcheck"
-version = "0.1.0"
+version = "0.1.1"
 description = "Brand-neutral LV switchboard design-verification records and Australian rule checks: an applicability-gated TR 60890-style temperature-rise calculation, an AS/NZS rule engine, a traceable specification extractor and a DXF single-line-diagram reader with Faultline export."
 readme = "README.md"
 requires-python = ">=3.11"

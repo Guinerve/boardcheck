@@ -1,13 +1,14 @@
 """Round trip: synthetic DXF -> SLD graph -> Faultline YAML -> faultline check.
 
-Needs the sibling Faultline checkout (../faultline). Skips when it is absent.
+Needs a Faultline checkout: ../faultline, or the one that FAULTLINE_SRC points to. Skips when it
+is absent.
 """
+
+from pathlib import Path
 
 import pytest
 
 from boardcheck.sld import make_demo_dxf, read_dxf, to_faultline_yaml
-
-from .conftest import ROOT
 
 faultline = pytest.importorskip("faultline")
 from faultline import check_network, load_network, solve_fault
@@ -40,7 +41,8 @@ def test_single_feeder_drawing_matches_faultline_hand_example(tmp_path):
     path = tmp_path / "net.yaml"
     path.write_text(to_faultline_yaml(g))
     ours = load_network(path)
-    ref = load_network(ROOT.parent / "faultline" / "examples" / "radial_hand.yaml")
+    checkout = Path(faultline.__file__).resolve().parents[2]  # <checkout>/src/faultline
+    ref = load_network(checkout / "examples" / "radial_hand.yaml")
     for case in ("max", "min"):
         for bus in ("MSB", "DB"):
             for ft in ("3ph", "LL", "LG"):
